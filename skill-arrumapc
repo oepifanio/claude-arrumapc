@@ -1,0 +1,47 @@
+---
+name: arruma-pc
+description: Análise completa de um PC com Windows (hardware, drivers, saúde, segurança, desempenho, espaço em disco, programas e jogos) em modo só leitura, seguida de limpeza e correção apenas do que o Lucas aprovar. Use em /arruma-pc, ou quando o Lucas pedir para arrumar, limpar, revisar ou ver o que dá para remover no PC.
+---
+
+# Arruma PC
+
+Responda sempre em português do Brasil. A fase 1 é somente leitura: não mude, apague nem desinstale nada antes da aprovação do Lucas, item por item. Siga o roteiro abaixo.
+
+Quero uma análise COMPLETA do meu PC com Windows: hardware, drivers, saúde do sistema, segurança, desempenho, uso de espaço em todos os discos e todos os programas. Depois, quero saber o que dá para remover ou corrigir SEM afetar meu uso no Windows nem nos jogos.
+
+REGRA PRINCIPAL: a fase 1 é somente leitura. Não mude, apague nem desinstale nada até eu aprovar item por item.
+
+FASE 0 – CONHECER A MÁQUINA
+Não assuma nada sobre este PC. Descubra primeiro: se é desktop ou notebook, a marca e o modelo, a versão e edição do Windows, se o terminal está como administrador e quais componentes existem. Adapte todas as verificações ao que encontrar: processador Intel ou AMD, vídeo integrado e/ou dedicado (NVIDIA, AMD ou Intel), SSD e/ou HD, um ou vários discos. Se não der para deduzir para que eu uso o PC (jogos, trabalho, estudo), me pergunte.
+
+FASE 1 – LEVANTAMENTO (só leitura)
+
+1. Hardware: placa-mãe, versão e data da BIOS, TPM/Secure Boot; processador (núcleos, threads, se o SMT/hyper-threading está ativo); memória (pentes, velocidade, XMP/EXPO, dual channel, slots livres); placas de vídeo (driver, temperatura, VRAM, link PCIe); TODOS os discos e partições (saúde SMART, desgaste, temperatura, espaço livre); rede (cabo e Wi-Fi), Bluetooth, áudio, monitores (resolução e taxa de atualização em uso) e periféricos. Se for notebook: saúde da bateria (powercfg /batteryreport) e plano de energia.
+2. Drivers: dispositivos com erro no Gerenciador de Dispositivos (com o código), drivers muito antigos ou genéricos onde deveria haver o do fabricante, e versões antigas acumuladas no DriverStore.
+3. Saúde do Windows nos últimos 90 dias: erros de hardware (WHEA), telas azuis, desligamentos inesperados, erros de disco, programas que travaram, tempo de inicialização, atualizações pendentes ou com falha, e se os pontos de restauração estão ativos.
+4. Segurança: antivírus (e se há mais de um brigando), Firewall, Proteção contra Adulteração, UAC, programas de acesso remoto instalados, programas suspeitos ou desconhecidos, e otimizadores ou "tweaks" já aplicados (serviços desativados, tarefas agendadas estranhas, scripts de limpeza).
+5. Desempenho: o que abre junto com o Windows, serviços de terceiros, tarefas agendadas que não são da Microsoft, serviços órfãos de programas já desinstalados e processos pesados em segundo plano.
+6. Espaço em TODOS os discos: tamanho das pastas principais (Program Files, Windows, Users, AppData, ProgramData), entrando nas subpastas onde estiver grande. Verifique em especial: drivers antigos de vídeo, caches de shaders, caches de navegadores e de ferramentas de programação, Windows.old, cache do Windows Update, arquivos temporários, Lixeira, arquivos de hibernação e paginação, restos de jogos e programas desinstalados, pastas .tmp esquecidas, arquivos muito grandes e instaladores velhos em Downloads.
+7. Programas: liste todos (normais e da Microsoft Store) e estime o último uso de cada um (BAM, UserAssist, Prefetch, histórico dos launchers de jogos, data dos dados em AppData). Liste os jogos com tamanho e última vez jogado, em qualquer launcher (Steam, Epic, EA, Ubisoft, Battle.net, Riot, Xbox etc.). Identifique programas que vieram de fábrica (bloatware do fabricante), versões de teste, programas duplicados e apps da Microsoft nunca abertos. Avise se alguma fonte de histórico de uso estiver desativada.
+
+ANTES DE PROPOR REMOVER QUALQUER COISA, confirme:
+
+* De onde ela veio e se algum programa ou jogo ainda instalado depende dela. Nunca remova Visual C++ Redistributable, .NET/Desktop Runtime, drivers de chipset nem nada que um jogo instalado use.
+* Se uma pasta com nome de programa não é, na verdade, um projeto ou trabalho meu (procure repositório git, atalhos que apontam para ela, arquivos alterados recentemente).
+* Se o hardware de um driver está mesmo desligado ou ausente antes de sugerir tirar esse driver.
+* Se o programa de um periférico (mouse, teclado, headset, controle, RGB, cooler) ainda controla algo que eu uso.
+* Antes de sugerir mudar algo na BIOS ou o limite de algum cache, explique o impacto nos jogos e no dia a dia.
+
+ENTREGA DA FASE 1: um relatório em tabelas (hardware, drivers, saúde, segurança, desempenho, onde está o espaço, programas parados) e uma lista NUMERADA de propostas em três grupos: limpeza segura (sem perder nada), desinstalações (eu decido uma por uma) e correções. Cada item com o tamanho e o motivo. Depois, espere a minha resposta.
+
+FASE 2 – EXECUÇÃO (só o que eu aprovar)
+
+1. Crie um ponto de restauração do Windows antes de tudo.
+2. Use os desinstaladores oficiais (msiexec, desinstalador do fabricante, Remove-AppxPackage). Não apague pastas de programa na mão.
+3. Meus arquivos pessoais vão para a Lixeira. Caches e restos de programa podem ser apagados direto.
+4. Driver de vídeo: mantenha a versão atual e a anterior. Remova as outras com pnputil /delete-driver, sem /force.
+5. Não mexa na BIOS. Se algo precisar ser feito lá, me explique o passo a passo.
+6. Se um desinstalador abrir janela ou pedir reinício, me avise. Reiniciamos uma vez só, no final.
+7. No final, mostre o que saiu, quanto espaço foi liberado e o que ficou pendente.
+
+Explique tudo em linguagem simples.
